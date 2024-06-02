@@ -1,18 +1,25 @@
-cmake_minimum_required(VERSION 3.1)
+cmake_minimum_required(VERSION 3.5)
 
-# Set your project name
 project(CGProject)
 
-# Specify the C++ standard
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED True)
 
-# Find SFML. If it's not in a standard path, you might need to set SFML_DIR to the cmake folder of SFML
-# e.g., set(SFML_DIR "<SFML_INSTALL_PATH>/lib/cmake/SFML")
-find_package(SFML 2.5 COMPONENTS graphics window system REQUIRED)
+set(SFML_DIR "./external/SFML-2.6.1/lib/cmake/SFML")
 
-# Add your source files
-add_executable(${PROJECT_NAME} src/main.cpp src/AttackFlash.cpp)
+# Output the SFML_DIR to verify it's set correctly
+message(STATUS "SFML_DIR set to ${SFML_DIR}")
 
-# Link SFML to your project
+# Append SFML_DIR to CMAKE_PREFIX_PATH
+list(APPEND CMAKE_PREFIX_PATH "${SFML_DIR}")
+
+# Find SFML using the specified SFML_DIR
+find_package(SFML 2.6 COMPONENTS graphics window system REQUIRED PATHS ${SFML_DIR} NO_DEFAULT_PATH)
+
+include_directories(include)
+
+# Add executable
+add_executable(${PROJECT_NAME} src/main.cpp)
+
+# Link libraries
 target_link_libraries(${PROJECT_NAME} sfml-graphics sfml-window sfml-system)
