@@ -1,8 +1,8 @@
 #include <string>
 #include <cstdlib>
 #include <vector>
-#include <SFML/Graphics.hpp>
 #include <iostream>
+#include <SFML/Graphics.hpp>
 
 #include "Enemy.h"
 #include "AttackFlash.h"

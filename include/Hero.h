@@ -16,10 +16,10 @@ public :
 	Hero();
 	~Hero();
 
-	void init(std::string textureName, sf::Vector2f position, float mass); // initalize texture and sprites, and other properties
-	void update(float dt); // param dt is deltaTime
+	void init(std::string textureName, sf::Vector2f position, float mass); // initialise texture and sprites, and other properties
+	void update(float deltaTime);
 	void jump(float velocity);
 	void flip();
-	void scale(sf::Vector2f v);
+	void scale(sf::Vector2f vector);
 	sf::Sprite getSprite(); // return sprite attached to this object
 };
