@@ -365,3 +365,6 @@ FodyWeavers.xsd
 
 #test files
 main
+
+#vscode specific folders
+.vscode
