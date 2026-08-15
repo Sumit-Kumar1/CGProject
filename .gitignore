@@ -364,3 +364,9 @@ FodyWeavers.xsd
 
 #test files
 main
+
+# CMake build output
+build/
+
+# Vendored third-party libs (fetched via scripts/fetch-sfml.sh, not committed)
+libs/SFML/
