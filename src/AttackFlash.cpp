@@ -13,6 +13,8 @@ void AttackFlash::init(std::string textureName, sf::Vector2f position,
   m_sprite->setOrigin(sf::Vector2f(m_texture.getSize()) / 2.f);
 }
 
-void AttackFlash::update(float dt) { m_sprite->move(sf::Vector2f(m_speed * dt, 0)); }
+void AttackFlash::update(float dt) {
+  m_sprite->move(sf::Vector2f(m_speed * dt, 0));
+}
 
 sf::Sprite AttackFlash::getSprite() { return *m_sprite; }

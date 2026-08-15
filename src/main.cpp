@@ -24,7 +24,7 @@
 #ifdef WINDOW
 sf::Vector2f viewSize(1280, 720); // window size
 sf::VideoMode vm(sf::Vector2u(static_cast<unsigned int>(viewSize.x),
-                               static_cast<unsigned int>(viewSize.y)));
+                              static_cast<unsigned int>(viewSize.y)));
 sf::RenderWindow window(vm, "CG-Project By SUMIT & YASHARTH",
                         sf::Style::Default);
 #endif
@@ -71,6 +71,7 @@ void update(float deltaTime);
 void Draw();
 #endif
 // >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+
 int main() {
   srand((unsigned int)time(0));
   sf::Clock clock;
@@ -196,6 +197,7 @@ void reset() {
   attacks.clear();
   enemies.clear();
 }
+
 void updateInput() {
   while (const std::optional event = window.pollEvent()) {
     if (event->is<sf::Event::Closed>()) {
@@ -255,10 +257,12 @@ void update(float deltaTime) {
   for (int i = 0; i < (int)enemies.size(); i++) {
     Enemy *enemy = enemies[i];
     enemy->update(deltaTime);
-    if (enemy->getSprite().getPosition().x <
-        0) { // if enemy goes out of screen in left side
+
+    if (enemy->getSprite().getPosition().x < 0) {
+      // if enemy goes out of screen in left side
       enemies.erase(enemies.begin() + i);
       delete (enemy);
+
       if (health <= 0)
         isGameOver = true;
       else
@@ -270,8 +274,8 @@ void update(float deltaTime) {
     AttackFlash *attack = attacks[i];
     attack->update(deltaTime);
 
-    if (attack->getSprite().getPosition().x >
-        viewSize.x) { // if attack goes out in right side of screen
+    if (attack->getSprite().getPosition().x > viewSize.x) {
+      // if attack goes out in right side of screen
       attacks.erase(attacks.begin() + i);
       delete (attack);
     }
@@ -309,11 +313,11 @@ void Draw() {
 
   if (isGameOver) {
     window.draw(*headingText);
-    return;
   }
-
-  window.draw(*scoreText);
-  window.draw(*healthText);
+  {
+    window.draw(*scoreText);
+    window.draw(*healthText);
+  }
 }
 
 #endif
